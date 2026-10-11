@@ -8,7 +8,7 @@ const store = configureStore({
         user:userSlice,
         feed:feedSlice,
         connection:connectionSlice,
-        request:requestSlice
+        requests:requestSlice
     }
 });
 

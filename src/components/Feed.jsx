@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import UserCard from './UserCard'
 import axios from 'axios'
 import { BASE_URL } from '../utils/constants'
@@ -11,6 +11,7 @@ const Feed = () => {
 const userData = useSelector(store=>store.user)
     const feedUser = useSelector(store=>store.feed);
     const navigate = useNavigate();
+    const [error,setError] = useState("")
     const fetchFeed = async()=>
     {
         if(!userData) return navigate("/login");
@@ -27,10 +28,19 @@ const userData = useSelector(store=>store.user)
        }
 
     }
+   
     useEffect(()=>
     {
         fetchFeed()
     },[]);
+    if(feedUser?.length <= 0)
+    {
+        return(
+            <div>
+                user not found
+            </div>
+        )
+    }
     return feedUser && (
      <div className='flex justify-center my-10'>
         <UserCard user={feedUser[0]}/>

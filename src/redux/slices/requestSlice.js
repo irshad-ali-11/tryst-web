@@ -4,21 +4,28 @@ import { create } from "axios";
 
 const requestSlice = createSlice({
     name:"requests",
-    initialState : null,
+    initialState : [],
     reducers:{
-         addRequest : (state,action)=>
+         addRequests : (state,action)=>
         {
             return action.payload;
         },
-        removeRequest : ()=>
+        removeRequest : (state,action)=>
         {
-            return null;
+            
+            const remainingReq = state.filter((req)=> 
+                {
+                    return (req?._id !== action.payload)
+                }
+            );
+            return remainingReq;
+            
         }
     }
 
 });
 
 
-export const {} = requestSlice.actions;
+export const {addRequests,removeRequest} = requestSlice.actions;
 
 export default requestSlice.reducer;

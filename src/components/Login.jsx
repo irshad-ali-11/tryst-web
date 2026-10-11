@@ -10,8 +10,11 @@ const Login = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  const [emailId, setEmailId] = useState("duaa@gmail.com");
-  const [password, setPassword] = useState("Duaa@123");
+  const [firstName, setFirstName] = useState("")
+  const [lastName, setLastName] = useState("")
+  const [emailId, setEmailId] = useState("ravi@gmail.com");
+  const [password, setPassword] = useState("Ravi@123");
+  const [isLoginForm , setIsLoginForm] = useState(true);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -42,7 +45,25 @@ const Login = () => {
       setLoading(false);
     }
   };
-
+  const handleSingup = async()=>
+  {
+    try {
+      console.log("singup....")
+      const res = await axios.post(`${BASE_URL}/singup`,
+        {
+          firstName,lastName,emailId,password
+        },
+        {
+          withCredentials:true
+        }
+      );
+      console.log("sing up res ");
+      console.log(res?.data?.data)
+      
+    } catch (error) {
+      console.log(error.message);
+    }
+  }
   return (
     <div className="h-screen overflow-hidden bg-slate-950 flex items-center justify-center px-4">
 
@@ -65,7 +86,7 @@ const Login = () => {
               mx-auto mb-4
               flex h-14 w-14 items-center justify-center
               rounded-2xl
-              bg-gradient-to-br from-violet-500 to-indigo-600
+              bg-linear-to-br from-violet-500 to-indigo-600
               text-white text-2xl font-bold
               shadow-lg shadow-violet-500/30
             "
@@ -84,7 +105,60 @@ const Login = () => {
 
         {/* Form */}
         <div className="space-y-4">
+          {/* First Name */}
+           {!isLoginForm && <div>
+            <label className="block text-sm font-medium text-slate-300 mb-2">
+              First Name
+            </label>
 
+            <input
+              type="text"
+              placeholder="First Name"
+              className="
+                w-full h-12
+                px-4
+                rounded-xl
+                bg-slate-800
+                border border-slate-700
+                text-white
+                placeholder:text-slate-500
+                outline-none
+                transition-all duration-200
+                focus:border-violet-500
+                focus:ring-2
+                focus:ring-violet-500/20
+              "
+              value={firstName}
+              onChange={(e) => setFirstName(e.target.value)}
+            />
+          </div>}
+             {/* Last Name */}
+           {!isLoginForm &&<div>
+            <label className="block text-sm font-medium text-slate-300 mb-2">
+              Last Name
+            </label>
+
+            <input
+              type="text"
+              placeholder="First Name"
+              className="
+                w-full h-12
+                px-4
+                rounded-xl
+                bg-slate-800
+                border border-slate-700
+                text-white
+                placeholder:text-slate-500
+                outline-none
+                transition-all duration-200
+                focus:border-violet-500
+                focus:ring-2
+                focus:ring-violet-500/20
+              "
+              value={lastName}
+              onChange={(e) => setLastName(e.target.value)}
+            />
+          </div>}
           {/* Email */}
           <div>
             <label className="block text-sm font-medium text-slate-300 mb-2">
@@ -163,7 +237,7 @@ const Login = () => {
             className="
               w-full h-12
               rounded-xl
-              bg-gradient-to-r
+              bg-linear-to-r
               from-violet-600
               to-indigo-600
               text-white
@@ -177,7 +251,7 @@ const Login = () => {
               disabled:opacity-60
               disabled:cursor-not-allowed
             "
-            onClick={handleLogin}
+            onClick={isLoginForm ? handleLogin : handleSingup}
             disabled={loading}
           >
             {loading ? (
@@ -186,14 +260,14 @@ const Login = () => {
                 Logging in...
               </span>
             ) : (
-              "Login"
+              isLoginForm ? "Login" : "Singup"
             )}
           </button>
         </div>
 
         {/* Signup */}
         <p className="text-center text-sm text-slate-400 mt-6">
-          Don't have an account?{" "}
+          {isLoginForm ? "Don't have an account?":"Already acount " }{" "}
           <span
             className="
               text-violet-400
@@ -203,14 +277,14 @@ const Login = () => {
               hover:underline
               transition-colors
             "
-            onClick={() => navigate("/signup")}
+            onClick={() =>{ 
+              setIsLoginForm((value)=>!value)
+            }}
           >
-            Create one
+           { isLoginForm ? "Create one":"Login here" }
           </span>
         </p>
-      </div>
-
-      
+      </div>      
     </div>
   );
 };

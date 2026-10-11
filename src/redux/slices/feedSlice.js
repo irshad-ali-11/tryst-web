@@ -8,12 +8,13 @@ const feedSlice = createSlice({
         {
             return action.payload
         },
-        removeFeed:()=>
+        removeUserFromFeed:(state,action)=>
         {
-            return null
+            const newFeed = state.filter((user)=> user?._id !== action.payload);
+            return newFeed;
         }
     }
 });
 
-export const{addFeed,removeFeed} = feedSlice.actions;
+export const{addFeed,removeUserFromFeed} = feedSlice.actions;
 export default feedSlice.reducer;

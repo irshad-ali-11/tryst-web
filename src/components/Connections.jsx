@@ -59,7 +59,7 @@ const Connections = () => {
 
           {/* Card Skeletons */}
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {[1, 2, 3].map((item) => (
+            {connectionUser.map((item) => (
               <div
                 key={item}
                 className="rounded-2xl bg-base-100 p-5 shadow"
