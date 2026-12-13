@@ -3,5 +3,5 @@ import { BASE_URL } from "./constants"
 
 export const createSocketConnection = ()=>{
 
-    return io("/",{path:"/api/api/v1/socket.io"});
+    return io("/",{path:"/api/socket.io"});
 }
