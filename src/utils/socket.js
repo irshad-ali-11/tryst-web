@@ -3,5 +3,5 @@ import { BASE_URL } from "./constants"
 
 export const createSocketConnection = ()=>{
 
-    return io("http://localhost:3000");
+    return io("/",{path:"/api/api/v1/socket.io"});
 }
