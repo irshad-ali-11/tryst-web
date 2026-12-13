@@ -6,38 +6,39 @@ import axios from 'axios'
 import { BASE_URL } from '../utils/constants'
 import { useDispatch, useSelector } from 'react-redux'
 import { addUser } from '../redux/slices/userSlice'
+import HomePage from './HomePage'
 
 const Body = () => {
   const navigate =useNavigate()
   const dispatch = useDispatch()
   const userData = useSelector(store=>store.user)
-  const fetchProfile = async()=>
-  {
-    if(!userData) return;
-    try {
-      const res = await axios.get(BASE_URL+"/profile/view",{
-        withCredentials:true
-      });
+  // const fetchProfile = async()=>
+  // {
+  //   if(!userData) return;
+  //   try {
+  //     const res = await axios.get(BASE_URL+"/profile/view",{
+  //       withCredentials:true
+  //     });
 
-      dispatch(addUser(res?.data?.data));
+  //     dispatch(addUser(res?.data?.data));
       
-    } catch (error) {
-      if(error.status === 401)
-      {
-        navigate("/login")
-      }
-      console.log(error)
-    }
-  }
-  useEffect(()=>
-  {
-    fetchProfile();
-  },[]);
+  //   } catch (error) {
+  //     if(error.status === 401)
+  //     {
+  //       navigate("/login")
+  //     }
+  //     console.log(error)
+  //   }
+  // }
+  // useEffect(()=>
+  // {
+  //   fetchProfile();
+  // },[]);
   return (
     <>
         <Navbar/>
         <Outlet/>
-        
+        {/* <Footer/> */}
     </>
   )
 }

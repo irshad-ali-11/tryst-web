@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from "react-redux";
 
 import { BASE_URL } from "../utils/constants";
 import { addConnection } from "../redux/slices/connectionSlice";
+import { Link } from "react-router";
 
 const Connections = () => {
   const dispatch = useDispatch();
@@ -241,12 +242,18 @@ const Connections = () => {
 
                   {/* Connected Badge */}
                   <div
-                    className="tooltip tooltip-left"
-                    data-tip="Connected"
+                    className="tooltip-left"
+                    data-tip="Chat"
+                    
                   >
-                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-success/10 text-success">
-                      ✓
-                    </span>
+                    <Link to={`/chatting/${_id}`}>
+                      <button 
+                      className="flex btn btn-success items-center justify-center rounded-md  "
+                      
+                      >
+                        Chat
+                      </button>
+                    </Link>
                   </div>
                 </div>
 

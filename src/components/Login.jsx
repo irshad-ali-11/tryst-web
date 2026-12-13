@@ -1,30 +1,43 @@
 
-import React, { useState } from "react";
+import { useState } from "react";
 import axios from "axios";
 import { useDispatch } from "react-redux";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
+
+import {
+  Heart,
+  Mail,
+  Lock,
+  Eye,
+  EyeOff,
+  ArrowRight,
+} from "lucide-react";
+
 import { addUser } from "../redux/slices/userSlice";
 import { BASE_URL } from "../utils/constants";
+import SuccessAlert from "./SuccessAlert";
 
 const Login = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  const [firstName, setFirstName] = useState("")
-  const [lastName, setLastName] = useState("")
-  const [emailId, setEmailId] = useState("ravi@gmail.com");
-  const [password, setPassword] = useState("Ravi@123");
-  const [isLoginForm , setIsLoginForm] = useState(true);
+  const [emailId, setEmailId] = useState("");
+  const [password, setPassword] = useState("");
+
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [isToast, setToast] = useState(false);
 
-  const handleLogin = async () => {
+  const handleLogin = async (e) => {
+    e.preventDefault();
+
     try {
       setError("");
       setLoading(true);
 
       const res = await axios.post(
-        BASE_URL + "/login",
+        `${BASE_URL}/login`,
         {
           emailId,
           password,
@@ -35,259 +48,221 @@ const Login = () => {
       );
 
       dispatch(addUser(res?.data?.user));
-      navigate("/");
+      console.log("Login user -> " , res?.data?.user)
+      setToast(true);
+
+      setTimeout(() => {
+        setToast(false)
+        navigate("/feed");
+      }, 1000);
+
     } catch (error) {
       setError(
-        error?.response?.data?.message || "Something went wrong"
+        error?.response?.data?.message ||
+        "Something went wrong. Please try again."
       );
-      console.log(error);
+      console.error(`Login Error `)
+      console.log(error.response)
     } finally {
       setLoading(false);
     }
   };
-  const handleSingup = async()=>
-  {
-    try {
-      console.log("singup....")
-      const res = await axios.post(`${BASE_URL}/singup`,
-        {
-          firstName,lastName,emailId,password
-        },
-        {
-          withCredentials:true
-        }
-      );
-      console.log("sing up res ");
-      console.log(res?.data?.data)
-      
-    } catch (error) {
-      console.log(error.message);
-    }
-  }
+
   return (
-    <div className="h-screen overflow-hidden bg-slate-950 flex items-center justify-center px-4">
+    <main className="min-h-screen bg-[#111118] text-white
+      flex items-center justify-center px-4 py-10">
 
-      {/* Login Card */}
-      <div
-        className="
-          w-full max-w-md
-          bg-slate-900
-          border border-slate-800
-          rounded-3xl
-          shadow-2xl shadow-violet-950/40
-          p-6 sm:p-8
-          animate-[fadeIn_.5s_ease-out]
-        "
-      >
+      {/* Login Container */}
+      <div className="w-full max-w-md">
+
         {/* Logo */}
-        <div className="text-center mb-6">
-          <div
-            className="
-              mx-auto mb-4
-              flex h-14 w-14 items-center justify-center
-              rounded-2xl
-              bg-linear-to-br from-violet-500 to-indigo-600
-              text-white text-2xl font-bold
-              shadow-lg shadow-violet-500/30
-            "
-          >
-            ♡
-          </div>
+        <div className="text-center mb-8">
 
-          <h1 className="text-3xl font-bold text-white">
-            Welcome Back
+          <Link to="/" className="inline-flex items-center
+            gap-2 text-3xl font-bold tracking-tight">
+
+            <Heart
+              size={30}
+              className="text-pink-500 fill-pink-500"
+            />
+
+            tryst<span className="text-pink-500">.</span>
+          </Link>
+
+          <h1 className="text-3xl font-bold mt-8">
+            Welcome back
           </h1>
 
-          <p className="text-sm text-slate-400 mt-2">
-            Login to continue to your account
+          <p className="text-gray-400 mt-2 text-sm">
+            Login to continue your journey with Tryst.
           </p>
         </div>
 
-        {/* Form */}
-        <div className="space-y-4">
-          {/* First Name */}
-           {!isLoginForm && <div>
-            <label className="block text-sm font-medium text-slate-300 mb-2">
-              First Name
-            </label>
+        {/* Card */}
+        <div className="bg-[#111116] border border-white/10
+          rounded-2xl p-6 sm:p-8 shadow-2xl">
 
-            <input
-              type="text"
-              placeholder="First Name"
-              className="
-                w-full h-12
-                px-4
-                rounded-xl
-                bg-slate-800
-                border border-slate-700
-                text-white
-                placeholder:text-slate-500
-                outline-none
-                transition-all duration-200
-                focus:border-violet-500
-                focus:ring-2
-                focus:ring-violet-500/20
-              "
-              value={firstName}
-              onChange={(e) => setFirstName(e.target.value)}
-            />
-          </div>}
-             {/* Last Name */}
-           {!isLoginForm &&<div>
-            <label className="block text-sm font-medium text-slate-300 mb-2">
-              Last Name
-            </label>
+          <form onSubmit={handleLogin} className="space-y-5">
 
-            <input
-              type="text"
-              placeholder="First Name"
-              className="
-                w-full h-12
-                px-4
-                rounded-xl
-                bg-slate-800
-                border border-slate-700
-                text-white
-                placeholder:text-slate-500
-                outline-none
-                transition-all duration-200
-                focus:border-violet-500
-                focus:ring-2
-                focus:ring-violet-500/20
-              "
-              value={lastName}
-              onChange={(e) => setLastName(e.target.value)}
-            />
-          </div>}
-          {/* Email */}
-          <div>
-            <label className="block text-sm font-medium text-slate-300 mb-2">
-              Email Address
-            </label>
+            {/* Email */}
+            <div>
+              <label className="block text-sm font-medium
+                text-gray-300 mb-2">
+                Email address
+              </label>
 
-            <input
-              type="email"
-              placeholder="you@example.com"
-              className="
-                w-full h-12
-                px-4
-                rounded-xl
-                bg-slate-800
-                border border-slate-700
-                text-white
-                placeholder:text-slate-500
-                outline-none
-                transition-all duration-200
-                focus:border-violet-500
-                focus:ring-2
-                focus:ring-violet-500/20
-              "
-              value={emailId}
-              onChange={(e) => setEmailId(e.target.value)}
-            />
-          </div>
+              <div className="relative">
 
-          {/* Password */}
-          <div>
-            <label className="block text-sm font-medium text-slate-300 mb-2">
-              Password
-            </label>
+                <Mail
+                  size={19}
+                  className="absolute left-4 top-1/2
+                  -translate-y-1/2 text-gray-500"
+                />
 
-            <input
-              type="password"
-              placeholder="Enter your password"
-              className="
-                w-full h-12
-                px-4
-                rounded-xl
-                bg-slate-800
-                border border-slate-700
-                text-white
-                placeholder:text-slate-500
-                outline-none
-                transition-all duration-200
-                focus:border-violet-500
-                focus:ring-2
-                focus:ring-violet-500/20
-              "
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
-          </div>
+                <input
+                  type="email"
+                  placeholder="you@example.com"
+                  value={emailId}
+                  onChange={(e) => setEmailId(e.target.value)}
+                  required
+                  autoComplete="email"
+                  className="w-full h-12 pl-12 pr-4
+                    rounded-xl bg-[#111115]
+                    border border-white/10
+                    text-white placeholder:text-gray-600
+                    outline-none transition-all
+                    focus:border-pink-500
+                    focus:ring-2 focus:ring-pink-500/20"
+                />
 
-          {/* Error */}
-          {error && (
-            <div
-              className="
-                px-4 py-3
-                rounded-xl
-                bg-red-500/10
-                border border-red-500/20
-                text-red-400
-                text-sm
-                animate-[shake_.3s_ease-in-out]
-              "
-            >
-              {error}
+              </div>
             </div>
-          )}
 
-          {/* Login Button */}
-          <button
-            className="
-              w-full h-12
-              rounded-xl
-              bg-linear-to-r
-              from-violet-600
-              to-indigo-600
-              text-white
-              font-semibold
-              shadow-lg shadow-violet-600/20
-              transition-all duration-200
-              hover:from-violet-500
-              hover:to-indigo-500
-              hover:scale-[1.01]
-              active:scale-[0.98]
-              disabled:opacity-60
-              disabled:cursor-not-allowed
-            "
-            onClick={isLoginForm ? handleLogin : handleSingup}
-            disabled={loading}
-          >
-            {loading ? (
-              <span className="flex items-center justify-center gap-2">
-                <span className="loading loading-spinner loading-sm"></span>
-                Logging in...
-              </span>
-            ) : (
-              isLoginForm ? "Login" : "Singup"
+            {/* Password */}
+            <div>
+              <div className="flex justify-between mb-2">
+
+                <label className="text-sm font-medium
+                  text-gray-300">
+                  Password
+                </label>
+
+                <Link
+                  to="/forgot-password"
+                  className="text-xs text-pink-500
+                  hover:text-pink-400 transition"
+                >
+                  Forgot password?
+                </Link>
+
+              </div>
+
+              <div className="relative">
+
+                <Lock
+                  size={19}
+                  className="absolute left-4 top-1/2
+                  -translate-y-1/2 text-gray-500"
+                />
+
+                <input
+                  type={showPassword ? "text" : "password"}
+                  placeholder="Enter your password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  required
+                  autoComplete="current-password"
+                  className="w-full h-12 pl-12 pr-12
+                    rounded-xl bg-[#111115]
+                    border border-white/10
+                    text-white placeholder:text-gray-600
+                    outline-none transition-all
+                    focus:border-pink-500
+                    focus:ring-2 focus:ring-pink-500/20"
+                />
+
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-4 top-1/2
+                    -translate-y-1/2 text-gray-500
+                    hover:text-pink-500 transition"
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                >
+                  {showPassword
+                    ? <EyeOff size={19} />
+                    : <Eye size={19} />
+                  }
+                </button>
+
+              </div>
+            </div>
+
+            {/* Error */}
+            {error && (
+              <div className="rounded-xl bg-red-500/10
+                border border-red-500/20
+                text-red-400 text-sm p-3">
+                {error}
+              </div>
             )}
-          </button>
+
+            {/* Login Button */}
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full h-12 rounded-xl
+                bg-pink-500 hover:bg-pink-600
+                text-white font-semibold
+                flex items-center justify-center gap-2
+                transition-all duration-200
+                hover:shadow-lg hover:shadow-pink-500/20
+                active:scale-[0.98]
+                disabled:opacity-60 disabled:cursor-not-allowed"
+            >
+              {loading ? (
+                <>
+                  <span className="loading loading-spinner loading-sm" />
+                  Logging in...
+                </>
+              ) : (
+                <>
+                  Login
+                  <ArrowRight size={18} />
+                </>
+              )}
+            </button>
+
+          </form>
+
+          {/* Signup */}
+          <div className="text-center mt-7">
+            <p className="text-sm text-gray-400">
+              Don't have an account?{" "}
+              <Link
+                to="/signup"
+                className="text-pink-500 font-semibold
+                hover:text-pink-400 transition"
+              >
+                Create account
+              </Link>
+            </p>
+          </div>
+
         </div>
 
-        {/* Signup */}
-        <p className="text-center text-sm text-slate-400 mt-6">
-          {isLoginForm ? "Don't have an account?":"Already acount " }{" "}
-          <span
-            className="
-              text-violet-400
-              font-semibold
-              cursor-pointer
-              hover:text-violet-300
-              hover:underline
-              transition-colors
-            "
-            onClick={() =>{ 
-              setIsLoginForm((value)=>!value)
-            }}
-          >
-           { isLoginForm ? "Create one":"Login here" }
-          </span>
+        {/* Footer */}
+        <p className="text-center text-xs text-gray-600 mt-7">
+          © {new Date().getFullYear()} Tryst. All rights reserved.
         </p>
-      </div>      
-    </div>
+
+      </div>
+
+      {/* Success Alert */}
+      {isToast && <SuccessAlert msg="loginPage" />}
+
+    </main>
   );
 };
 
 export default Login;
-

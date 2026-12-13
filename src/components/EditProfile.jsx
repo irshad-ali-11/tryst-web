@@ -22,22 +22,25 @@ const EditProfile = ({user}) => {
         
         setError("");
         try {
-            const res = await axios.put(BASE_URL+"/profile/edit",
+            const res = await axios.put("http://localhost:3000/api/v1/profile/edit",
                 {
-                    firstName,lastName,age,photoUrl,about,gender
+                    firstName,lastName,age,about,gender
                 },
                 {
                     withCredentials:true
                 });
+            
             console.log(res.data.message);
             dispatch(addUser(res.data.data))
+            
             setToast(true);
             setTimeout(()=>{
                 setToast(false)
             },3000)
 
         } catch (error) {
-            console.log(error.response.data.error);
+            console.log("err : ",error)
+            //console.log(error.response.data.error);
             setError(error.response.data.error)
         }
     }
@@ -109,7 +112,7 @@ const EditProfile = ({user}) => {
                             onChange={(e)=>setAbout(e.target.value)}  
                         />
                         {
-                            isToast&&<SuccessAlert/>
+                            isToast&&<SuccessAlert msg="profileEditPage"/>
                         }
                        
                     {error && <span className='text-red-500'>{error}</span>}
@@ -124,9 +127,7 @@ const EditProfile = ({user}) => {
             </div>
             
         </div>
-        <div className='my-10'>
-             <UserCard user={{firstName,lastName,age,photoUrl,about,gender}}/>   
-        </div>
+      
     </div>
   )
 }

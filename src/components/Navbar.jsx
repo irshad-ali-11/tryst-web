@@ -26,9 +26,9 @@ const Navbar = () => {
    }
   }
   return (
-    <div className="navbar bg-base-200 shadow-sm">
+    <div className="navbar bg-[#111111] shadow-sm">
   <div className="flex-1">
-    <Link to="/" className="btn btn-ghost text-xl">🧑‍💻 Tryst</Link>
+    {/* <Link to="/" className="btn btn-ghost text-xl">🧑‍💻 Tr</Link> */}
   </div>
   
   {user && <div className="flex gap-2">
