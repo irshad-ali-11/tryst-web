@@ -48,7 +48,7 @@ const Login = () => {
       );
 
       dispatch(addUser(res?.data?.user));
-      console.log("Login user -> " , res?.data?.user)
+      //console.log("Login user -> " , res?.data?.user)
       setToast(true);
 
       setTimeout(() => {
@@ -61,8 +61,8 @@ const Login = () => {
         error?.response?.data?.message ||
         "Something went wrong. Please try again."
       );
-      console.error(`Login Error `)
-      console.log(error.response)
+      //console.error(`Login Error `)
+      //console.log(error.response)
     } finally {
       setLoading(false);
     }

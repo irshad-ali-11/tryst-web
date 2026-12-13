@@ -30,7 +30,7 @@ const Request = () => {
         setError(
           error?.response?.data?.message || "Something went wrong"
         );
-          console.log(error);
+          //console.log(error);
     }
   };
 
@@ -44,13 +44,13 @@ const Request = () => {
                 withCredentials:true
               }
             );
-            console.log("request review ");
-            console.log( res.data.data)
+            //console.log("request review ");
+            //console.log( res.data.data)
             dispatch(removeRequest(id));
           
         } catch (error) {
           setError(error?.message);
-          console.log(error.message)
+          //console.log(error.message)
         }
         
       };

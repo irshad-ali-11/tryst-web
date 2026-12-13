@@ -37,7 +37,7 @@ const Signup = () => {
 
   const handleSignup = async(e) => {
     e.preventDefault();
-    console.log(formData);
+    //console.log(formData);
     try {
       setError("");
       const res = await axios.post(`${BASE_URL}/singup`,
@@ -54,11 +54,11 @@ const Signup = () => {
         setToast(false);
         navigate("/login")
       }, 1000);
-      console.log(res)
+      //console.log(res)
       
     } catch (error) {
       //console.log(error?.response.data);
-      console.log(error?.response?.data?.message)
+      //console.log(error?.response?.data?.message)
       setError(error?.response?.data?.message)
       setTimeout(() => {
         setError("")

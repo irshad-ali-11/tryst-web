@@ -22,7 +22,7 @@ const Navbar = () => {
 
 
    } catch (error) {
-    console.log("Error " + error)
+    //console.log("Error " + error)
    }
   }
   return (

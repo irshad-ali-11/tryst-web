@@ -48,9 +48,9 @@ const Chatting = ()=>
             })
             setMessage(message);
 
-            console.log(message)
+           
        } catch (error) {
-        console.log(error)
+        //console.log(error)
        }
     }
     useEffect(()=>
@@ -74,14 +74,15 @@ const Chatting = ()=>
         socket.emit("joinChat",{firstName:user?.firstName,userId,chatWithId});
         socket.on("receivedMessage",({firstName,text})=>
         {
-            console.log(firstName + "received message "+text);
+            //console.log(firstName + "received message "+text);
             setMessage((prevMsg)=>[...prevMsg,{firstName ,text}]);
         })
 
         {/* cleanup fn */}
         return ()=>{
             socket.disconnect();
-            console.log("disconnect socket connection")
+            
+            //console.log("disconnect socket connection")
         }
 
         

@@ -22,7 +22,7 @@ const EditProfile = ({user}) => {
         
         setError("");
         try {
-            const res = await axios.put("http://localhost:3000/api/v1/profile/edit",
+            const res = await axios.put(`${BASE_URL}/profile/edit`,
                 {
                     firstName,lastName,age,about,gender
                 },
@@ -30,7 +30,7 @@ const EditProfile = ({user}) => {
                     withCredentials:true
                 });
             
-            console.log(res.data.message);
+            //console.log(res.data.message);
             dispatch(addUser(res.data.data))
             
             setToast(true);
@@ -39,7 +39,7 @@ const EditProfile = ({user}) => {
             },3000)
 
         } catch (error) {
-            console.log("err : ",error)
+            //console.log("err : ",error)
             //console.log(error.response.data.error);
             setError(error.response.data.error)
         }

@@ -24,7 +24,7 @@ const userData = useSelector(store=>store.user)
          dispatch(addFeed(res?.data?.data))
         //console.log(res)
        } catch (error) {
-        console.log("ERROR : " + error)
+        //console.log("ERROR : " + error)
        }
 
     }

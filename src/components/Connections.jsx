@@ -30,7 +30,7 @@ const Connections = () => {
 
       dispatch(addConnection(res?.data?.data || []));
     } catch (error) {
-      console.error("Connection error:", error);
+      //console.error("Connection error:", error);
 
       setError(
         error?.response?.data?.message ||
